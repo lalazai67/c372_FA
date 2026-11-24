@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<h2>My orders</h2>
+
+<% if (orders.length === 0) { %>
+  <p>No orders yet. <a href="/menu">Order something</a></p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr><th>Reference</th><th>Stall</th><th>Total</th><th>Status</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><a href="/orders/<%= o.order_ref %>"><%= o.order_ref %></a></td>
+          <td><%= o.stall_name %></td>
+          <td>$<%= Number(o.total_amount).toFixed(2) %></td>
+          <td><span class="badge status-<%= o.status %>"><%= o.status %></span></td>
+          <td><%= new Date(o.created_at).toLocaleString('en-SG') %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

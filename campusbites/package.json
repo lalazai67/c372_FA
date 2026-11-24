@@ -1,0 +1,16 @@
+{
+  "name": "campusbites",
+  "version": "1.0.0",
+  "description": "Campus food pre-ordering app with online payment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.0"
+  }
+}

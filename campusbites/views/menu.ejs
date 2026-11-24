@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<h2>Pick a stall</h2>
+<p class="text-muted">Order ahead, pay online and collect without queueing.</p>
+
+<div class="row g-3">
+  <% vendors.forEach(v => { %>
+    <div class="col-md-4">
+      <a href="/menu/<%= v.vendor_id %>" class="card h-100 text-decoration-none text-dark stall-card">
+        <div class="card-body">
+          <h5 class="card-title"><%= v.stall_name %></h5>
+          <p class="card-text text-muted"><%= v.location %></p>
+        </div>
+      </a>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<a href="/orders">&larr; My orders</a>
+<h2 class="mt-2">Order <%= order.order_ref %></h2>
+<p>
+  <span class="badge status-<%= order.status %>"><%= order.status %></span>
+  &middot; <%= order.stall_name %>
+  &middot; <%= new Date(order.created_at).toLocaleString('en-SG') %>
+</p>
+
+<table class="table">
+  <thead>
+    <tr><th>Item</th><th>Qty</th><th class="text-end">Amount</th></tr>
+  </thead>
+  <tbody>
+    <% items.forEach(i => { %>
+      <tr>
+        <td><%= i.name %></td>
+        <td><%= i.quantity %></td>
+        <td class="text-end">$<%= (Number(i.unit_price) * i.quantity).toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+  <tfoot>
+    <tr><th colspan="2">Total</th><th class="text-end">$<%= Number(order.total_amount).toFixed(2) %></th></tr>
+  </tfoot>
+</table>
+
+<% if (order.status === 'PENDING_PAYMENT') { %>
+  <div class="alert alert-warning">This order has not been paid yet. Payment is coming in the next stage.</div>
+<% } %>
+
+<%- include('partials/footer') %>

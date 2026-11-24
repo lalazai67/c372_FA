@@ -1,0 +1,33 @@
+body {
+  background: #fafaf7;
+}
+
+.bg-cb {
+  background: #e4572e;
+}
+
+.btn-cb {
+  background: #e4572e;
+  color: #fff;
+}
+
+.btn-cb:hover {
+  background: #c4441f;
+  color: #fff;
+}
+
+.stall-card:hover {
+  border-color: #e4572e;
+}
+
+.qty {
+  width: 65px;
+}
+
+.status-PENDING_PAYMENT { background: #f0ad4e; }
+.status-PAID { background: #198754; }
+.status-PREPARING { background: #0d6efd; }
+.status-READY { background: #6f42c1; }
+.status-COLLECTED { background: #6c757d; }
+.status-CANCELLED { background: #dc3545; }
+.status-REFUNDED { background: #20c997; }
