@@ -22,12 +22,12 @@
 </table>
 
 <div class="alert alert-info">
-  Placing the order saves it as <strong>PENDING_PAYMENT</strong>. Payment will be added in the next stage.
+  You will be sent to Stripe's secure page to pay by card. Your order is saved as <strong>PENDING_PAYMENT</strong> until payment goes through.
 </div>
 
 <form method="POST" action="/orders" class="text-end">
   <a href="/cart" class="btn btn-outline-secondary">Back to cart</a>
-  <button class="btn btn-cb">Place order</button>
+  <button class="btn btn-cb">Pay $<%= total.toFixed(2) %></button>
 </form>
 
-<%- include('partials/footer') %>
+<%- include('partials/footer') %> 

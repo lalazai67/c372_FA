@@ -9,6 +9,8 @@
  Date created: 24/11/2026
 */
 
+require('dotenv').config();
+
 const express = require('express');
 const session = require('express-session');
 
@@ -16,6 +18,7 @@ const authController = require('./controllers/authController');
 const menuController = require('./controllers/menuController');
 const cartController = require('./controllers/cartController');
 const orderController = require('./controllers/orderController');
+const paymentController = require('./controllers/paymentController');
 const { checkLoggedIn } = require('./middleware/auth');
 
 const app = express();
@@ -25,7 +28,7 @@ app.use(express.static('public'));
 app.use(express.urlencoded({ extended: false }));
 
 app.use(session({
-  secret: 'campusbites_secret',
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: { maxAge: 1000 * 60 * 60 }
@@ -61,6 +64,11 @@ app.get('/checkout', checkLoggedIn, orderController.showCheckout);
 app.post('/orders', checkLoggedIn, orderController.placeOrder);
 app.get('/orders', checkLoggedIn, orderController.listMyOrders);
 app.get('/orders/:ref', checkLoggedIn, orderController.showOrder);
+
+// payment
+app.post('/orders/:ref/pay', checkLoggedIn, paymentController.startPayment);
+app.get('/payment/success', checkLoggedIn, paymentController.paymentSuccess);
+app.get('/payment/cancel', checkLoggedIn, paymentController.paymentCancel);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`CampusBites running on http://localhost:${PORT}`));

@@ -26,8 +26,37 @@
   </tfoot>
 </table>
 
+<% if (message) { %>
+  <div class="alert alert-info"><%= message %></div>
+<% } %>
+
 <% if (order.status === 'PENDING_PAYMENT') { %>
-  <div class="alert alert-warning">This order has not been paid yet. Payment is coming in the next stage.</div>
+  <div class="alert alert-warning d-flex justify-content-between align-items-center">
+    This order has not been paid yet.
+    <form method="POST" action="/orders/<%= order.order_ref %>/pay" class="m-0">
+      <button class="btn btn-cb">Pay now</button>
+    </form>
+  </div>
+<% } %>
+
+<% if (payments.length > 0) { %>
+  <h5 class="mt-4">Payment attempts</h5>
+  <table class="table table-sm">
+    <thead>
+      <tr><th>Date</th><th>Method</th><th>Amount</th><th>Status</th><th>Reference</th></tr>
+    </thead>
+    <tbody>
+      <% payments.forEach(p => { %>
+        <tr>
+          <td><%= new Date(p.created_at).toLocaleString('en-SG') %></td>
+          <td><%= p.method %></td>
+          <td>$<%= Number(p.amount).toFixed(2) %></td>
+          <td><span class="badge pay-<%= p.status %>"><%= p.status %></span></td>
+          <td class="small text-muted"><%= p.provider_ref.slice(0, 20) %>...</td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
 <% } %>
 
 <%- include('partials/footer') %>

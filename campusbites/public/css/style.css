@@ -31,3 +31,8 @@ body {
 .status-COLLECTED { background: #6c757d; }
 .status-CANCELLED { background: #dc3545; }
 .status-REFUNDED { background: #20c997; }
+
+.pay-APPROVED { background: #198754; }
+.pay-PENDING { background: #f0ad4e; }
+.pay-DECLINED { background: #dc3545; }
+.pay-REFUNDED { background: #20c997; }

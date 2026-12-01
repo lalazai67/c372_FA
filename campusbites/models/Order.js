@@ -30,6 +30,7 @@ async function create(orderRef, userId, vendorId, total, lines) {
     }
 
     await conn.commit();
+    return result.insertId;
   } catch (err) {
     await conn.rollback();
     throw err;
@@ -58,6 +59,15 @@ async function getByRef(orderRef) {
   return rows[0];
 }
 
+async function getById(orderId) {
+  const [rows] = await db.query('SELECT * FROM orders WHERE order_id = ?', [orderId]);
+  return rows[0];
+}
+
+async function updateStatus(orderId, status) {
+  await db.query('UPDATE orders SET status = ? WHERE order_id = ?', [status, orderId]);
+}
+
 async function getItems(orderId) {
   const [rows] = await db.query(
     `SELECT oi.*, m.name FROM order_items oi
@@ -68,4 +78,4 @@ async function getItems(orderId) {
   return rows;
 }
 
-module.exports = { create, getByUser, getByRef, getItems };
+module.exports = { create, getByUser, getByRef, getById, updateStatus, getItems };

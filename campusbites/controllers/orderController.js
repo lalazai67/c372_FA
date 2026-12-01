@@ -11,6 +11,7 @@
 
 const MenuItem = require('../models/MenuItem');
 const Order = require('../models/Order');
+const Payment = require('../models/Payment');
 
 // works out the total from database prices, never from the browser
 async function buildOrder(cart) {
@@ -47,7 +48,9 @@ async function placeOrder(req, res) {
   await Order.create(orderRef, req.session.user.id, cart[0].vendorId, total, lines);
 
   req.session.cart = [];
-  res.redirect('/orders/' + orderRef);
+
+  // go straight to payment, 307 keeps it as a POST
+  res.redirect(307, '/orders/' + orderRef + '/pay');
 }
 
 async function listMyOrders(req, res) {
@@ -64,7 +67,12 @@ async function showOrder(req, res) {
   }
 
   const items = await Order.getItems(order.order_id);
-  res.render('orderDetail', { order, items });
+  const payments = await Payment.getByOrder(order.order_id);
+
+  const message = req.session.orderMessage;
+  req.session.orderMessage = null;
+
+  res.render('orderDetail', { order, items, payments, message });
 }
 
 module.exports = { showCheckout, placeOrder, listMyOrders, showOrder };
