@@ -25,6 +25,10 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+
+// Stripe webhook needs the raw body to check the signature, so it goes before the other parsers
+app.post('/webhook/stripe', express.raw({ type: 'application/json' }), paymentController.webhook);
+
 app.use(express.urlencoded({ extended: false }));
 
 app.use(session({
@@ -69,6 +73,7 @@ app.get('/orders/:ref', checkLoggedIn, orderController.showOrder);
 app.post('/orders/:ref/pay', checkLoggedIn, paymentController.startPayment);
 app.get('/payment/success', checkLoggedIn, paymentController.paymentSuccess);
 app.get('/payment/cancel', checkLoggedIn, paymentController.paymentCancel);
+app.post('/orders/:ref/check', checkLoggedIn, paymentController.checkStatus);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`CampusBites running on http://localhost:${PORT}`));

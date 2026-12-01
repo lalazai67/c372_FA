@@ -30,7 +30,17 @@
   <div class="alert alert-info"><%= message %></div>
 <% } %>
 
-<% if (order.status === 'PENDING_PAYMENT') { %>
+<% const waiting = payments.some(p => p.status === 'PENDING'); %>
+
+<% if (order.status === 'PENDING_PAYMENT' && waiting) { %>
+  <div class="alert alert-warning d-flex justify-content-between align-items-center">
+    <span><strong>PENDING:</strong> waiting for Stripe to confirm your payment.</span>
+    <form method="POST" action="/orders/<%= order.order_ref %>/check" class="m-0">
+      <button class="btn btn-outline-dark btn-sm">Check status</button>
+    </form>
+  </div>
+  <script>setTimeout(() => location.reload(), 5000);</script>
+<% } else if (order.status === 'PENDING_PAYMENT') { %>
   <div class="alert alert-warning d-flex justify-content-between align-items-center">
     This order has not been paid yet.
     <form method="POST" action="/orders/<%= order.order_ref %>/pay" class="m-0">

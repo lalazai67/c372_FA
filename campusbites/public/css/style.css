@@ -35,4 +35,5 @@ body {
 .pay-APPROVED { background: #198754; }
 .pay-PENDING { background: #f0ad4e; }
 .pay-DECLINED { background: #dc3545; }
+.pay-CANCELLED { background: #6c757d; }
 .pay-REFUNDED { background: #20c997; }

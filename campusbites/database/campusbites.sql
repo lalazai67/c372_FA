@@ -53,14 +53,14 @@ CREATE TABLE order_items (
   FOREIGN KEY (item_id) REFERENCES menu_items(item_id)
 );
 
--- planned for week 7 onwards, one order can have many payment attempts
+-- one order can have many payment attempts
 CREATE TABLE payments (
   payment_id INT AUTO_INCREMENT PRIMARY KEY,
   order_id INT NOT NULL,
   provider_ref VARCHAR(100),
   amount DECIMAL(8,2) NOT NULL,
   method VARCHAR(30) NOT NULL,
-  status ENUM('APPROVED', 'PENDING', 'DECLINED', 'REFUNDED') NOT NULL,
+  status ENUM('APPROVED', 'PENDING', 'DECLINED', 'CANCELLED', 'REFUNDED') NOT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );

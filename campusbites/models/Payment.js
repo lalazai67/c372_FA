@@ -25,7 +25,7 @@ async function getByProviderRef(providerRef) {
 
 async function getByOrder(orderId) {
   const [rows] = await db.query(
-    'SELECT * FROM payments WHERE order_id = ? ORDER BY created_at DESC',
+    'SELECT * FROM payments WHERE order_id = ? ORDER BY created_at DESC, payment_id DESC',
     [orderId]
   );
   return rows;
